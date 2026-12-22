@@ -1,42 +1,53 @@
-export const likeCard = (likeButton) => {
-  likeButton.classList.toggle("card__like-button_is-active");
-};
+const cardTemplate = document.querySelector("#card-template");
 
-export const deleteCard = (cardElement) => {
-  cardElement.remove();
-};
-
-const getTemplate = () => {
-  return document
-    .getElementById("card-template")
-    .content.querySelector(".card")
+export const createCard = (cardData, userId, handlers) => {
+  const cardElement = cardTemplate.content
+    .querySelector(".card")
     .cloneNode(true);
-};
-
-export const createCardElement = (
-  data,
-  { onPreviewPicture, onLikeIcon, onDeleteCard }
-) => {
-  const cardElement = getTemplate();
+  const titleElement = cardElement.querySelector(".card__title");
+  const imageElement = cardElement.querySelector(".card__image");
+  const imageButton = cardElement.querySelector(".card__image-button");
   const likeButton = cardElement.querySelector(".card__like-button");
-  const deleteButton = cardElement.querySelector(".card__control-button_type_delete");
-  const cardImage = cardElement.querySelector(".card__image");
+  const deleteButton = cardElement.querySelector(".card__delete-button");
 
-  cardImage.src = data.link;
-  cardImage.alt = data.name;
-  cardElement.querySelector(".card__title").textContent = data.name;
+  cardElement.dataset.cardId = cardData._id;
+  titleElement.textContent = cardData.name;
+  imageElement.src = cardData.link;
+  imageElement.alt = cardData.name;
+  likeButton.setAttribute("aria-label", `Нравится: ${cardData.name}`);
 
-  if (onLikeIcon) {
-    likeButton.addEventListener("click", () => onLikeIcon(likeButton));
-  }
+  updateCardLikeState(cardElement, cardData, userId);
 
-  if (onDeleteCard) {
-    deleteButton.addEventListener("click", () => onDeleteCard(cardElement));
-  }
+  imageButton.addEventListener("click", () => {
+    handlers.onImageClick(cardData);
+  });
 
-  if (onPreviewPicture) {
-    cardImage.addEventListener("click", () => onPreviewPicture({name: data.name, link: data.link}));
+  likeButton.addEventListener("click", () => {
+    handlers.onLike(cardData._id, cardElement, likeButton);
+  });
+
+  if (cardData.owner._id !== userId) {
+    deleteButton.remove();
+  } else {
+    deleteButton.addEventListener("click", () => {
+      handlers.onDelete(cardData._id, cardElement, deleteButton);
+    });
   }
 
   return cardElement;
+};
+
+export const updateCardLikeState = (cardElement, cardData, userId) => {
+  const likes = Array.isArray(cardData.likes) ? cardData.likes : [];
+  const isLiked = likes.some((like) => like._id === userId);
+  const likeButton = cardElement.querySelector(".card__like-button");
+  const likeCount = cardElement.querySelector(".card__like-count");
+
+  likeButton.classList.toggle("card__like-button_is-active", isLiked);
+  likeButton.setAttribute("aria-pressed", String(isLiked));
+  likeButton.setAttribute(
+    "aria-label",
+    isLiked ? "Убрать отметку «Нравится»" : "Поставить отметку «Нравится»",
+  );
+  likeCount.textContent = String(likes.length);
 };
