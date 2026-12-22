@@ -23,11 +23,11 @@ import {
 
 const profileName = document.querySelector(".profile__name");
 const profileDescription = document.querySelector(".profile__description");
-const profileAvatar = document.querySelector(".profile__avatar");
+const profileAvatar = document.querySelector(".profile__image");
 const profileEditButton = document.querySelector(".profile__edit-button");
-const avatarEditButton = document.querySelector(".profile__avatar-edit");
+const avatarEditButton = document.querySelector(".profile__image");
 const addCardButton = document.querySelector(".profile__add-button");
-const logoButton = document.querySelector(".header__logo");
+const logoButton = document.querySelector(".header__logo-button");
 const appStatus = document.querySelector("#app-status");
 const cardsList = document.querySelector(".places__list");
 
@@ -49,9 +49,9 @@ const cardLinkInput = cardForm.elements.namedItem("link");
 
 const imagePopupImage = imagePopup.querySelector(".popup__image");
 const imagePopupCaption = imagePopup.querySelector(".popup__caption");
-const statsDefinitions = statsPopup.querySelector(".stats__definitions");
-const statsUsers = statsPopup.querySelector(".stats__users");
-const statsPopular = statsPopup.querySelector(".stats__popular");
+const statsDefinitions = statsPopup.querySelector(".popup__info_definitions");
+const statsUsers = statsPopup.querySelector(".popup__list_users");
+const statsPopular = statsPopup.querySelector(".popup__info_popular");
 const definitionTemplate = document.querySelector(
   "#popup-info-definition-template",
 );
@@ -79,8 +79,11 @@ const renderUserInfo = (userData) => {
   currentUserData = userData;
   profileName.textContent = userData.name;
   profileDescription.textContent = userData.about;
-  profileAvatar.src = userData.avatar;
-  profileAvatar.alt = `Аватар пользователя ${userData.name}`;
+  profileAvatar.style.backgroundImage = `url("${userData.avatar}")`;
+  profileAvatar.setAttribute(
+    "aria-label",
+    `Изменить аватар пользователя ${userData.name}`,
+  );
 };
 
 const createCardElement = (cardData) =>
@@ -220,11 +223,8 @@ const handleCardFormSubmit = (event) => {
 };
 
 const handleCardDelete = (cardId, cardElement, deleteButton) => {
-  const deleteLabel = deleteButton.querySelector(".card__delete-label");
-
   deleteButton.disabled = true;
-  deleteLabel.classList.remove("visually-hidden");
-  deleteLabel.textContent = "Удаление…";
+  deleteButton.setAttribute("aria-label", "Удаление карточки");
 
   deleteCard(cardId)
     .then(() => {
@@ -234,8 +234,7 @@ const handleCardDelete = (cardId, cardElement, deleteButton) => {
     .catch((error) => {
       setStatus(error.message, true);
       deleteButton.disabled = false;
-      deleteLabel.classList.add("visually-hidden");
-      deleteLabel.textContent = "Удалить карточку";
+      deleteButton.setAttribute("aria-label", "Удалить карточку");
     });
 };
 
@@ -267,23 +266,25 @@ const handleImageClick = (cardData) => {
 
 const createDefinition = (term, value) => {
   const definitionElement = definitionTemplate.content
-    .querySelector(".stats__row")
+    .querySelector(".popup__info-item")
     .cloneNode(true);
 
-  definitionElement.querySelector(".stats__term").textContent = term;
-  definitionElement.querySelector(".stats__value").textContent = value;
+  definitionElement.querySelector(".popup__info-term").textContent = term;
+  definitionElement.querySelector(
+    ".popup__info-description",
+  ).textContent = value;
   return definitionElement;
 };
 
 const createUserPreview = (userData, prefix) => {
   const userElement = userPreviewTemplate.content
-    .querySelector(".stats__user")
+    .querySelector(".popup__list-item")
     .cloneNode(true);
-  const avatar = userElement.querySelector(".stats__avatar");
+  const avatar = userElement.querySelector(".popup__user-avatar");
 
   avatar.src = userData.avatar;
   avatar.alt = `Аватар пользователя ${userData.name}`;
-  userElement.querySelector(".stats__user-name").textContent =
+  userElement.querySelector(".popup__user-name").textContent =
     `${prefix}: ${userData.name}`;
   return userElement;
 };
@@ -334,7 +335,7 @@ const renderCardStatistics = (cards) => {
       : "Пока нет лайков";
 
   statsDefinitions.replaceChildren(
-    createDefinition("Всего пользователей:", String(statistics.userCount)),
+    createDefinition("Авторов карточек:", String(statistics.userCount)),
     createDefinition("Всего лайков:", String(statistics.totalLikes)),
     createDefinition("Максимум лайков от одного:", maxLikes),
   );
@@ -346,7 +347,7 @@ const renderCardStatistics = (cards) => {
     );
   } else {
     const emptyChampion = document.createElement("li");
-    emptyChampion.className = "stats__user";
+    emptyChampion.className = "popup__list-item popup__list-item_type_badge";
     emptyChampion.textContent = "Пока нет лайков";
     statsUsers.append(emptyChampion);
   }
