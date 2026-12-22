@@ -6,20 +6,33 @@ export const createCard = (cardData, userId, handlers) => {
     .cloneNode(true);
   const titleElement = cardElement.querySelector(".card__title");
   const imageElement = cardElement.querySelector(".card__image");
-  const imageButton = cardElement.querySelector(".card__image-button");
   const likeButton = cardElement.querySelector(".card__like-button");
-  const deleteButton = cardElement.querySelector(".card__delete-button");
+  const deleteButton = cardElement.querySelector(
+    ".card__control-button_type_delete",
+  );
 
   cardElement.dataset.cardId = cardData._id;
   titleElement.textContent = cardData.name;
   imageElement.src = cardData.link;
   imageElement.alt = cardData.name;
+  imageElement.setAttribute(
+    "aria-label",
+    `Открыть фотографию: ${cardData.name}`,
+  );
   likeButton.setAttribute("aria-label", `Нравится: ${cardData.name}`);
 
   updateCardLikeState(cardElement, cardData, userId);
 
-  imageButton.addEventListener("click", () => {
+  const openImage = () => {
     handlers.onImageClick(cardData);
+  };
+
+  imageElement.addEventListener("click", openImage);
+  imageElement.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openImage();
+    }
   });
 
   likeButton.addEventListener("click", () => {
