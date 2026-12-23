@@ -1,7 +1,12 @@
 .profile__image {
   width: 120px;
   height: 120px;
+  flex: 0 0 120px;
+  padding: 0;
+  border: 0;
+  appearance: none;
   border-radius: 50%;
+  background-color: transparent;
   background-size: cover;
   background-position: center;
   margin: 0 29px 0 0;
@@ -11,6 +16,11 @@
 
 .profile__image:hover {
   cursor: pointer;
+}
+
+.profile__image:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
 .profile__image::before,

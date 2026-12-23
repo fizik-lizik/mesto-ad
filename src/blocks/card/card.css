@@ -17,3 +17,16 @@
   position: relative;
   overflow: hidden;
 }
+
+.card__like-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.card__image:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+

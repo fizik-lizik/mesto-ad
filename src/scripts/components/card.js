@@ -11,7 +11,6 @@ export const createCard = (cardData, userId, handlers) => {
     ".card__control-button_type_delete",
   );
 
-  cardElement.dataset.cardId = cardData._id;
   titleElement.textContent = cardData.name;
   imageElement.src = cardData.link;
   imageElement.alt = cardData.name;

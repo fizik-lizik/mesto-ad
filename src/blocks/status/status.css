@@ -1,0 +1,16 @@
+.status {
+  min-height: 17px;
+  margin: 0;
+  color: #fff;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 17px;
+}
+
+.status:empty {
+  display: none;
+}
+
+.status_type_error {
+  color: #ff6b6b;
+}

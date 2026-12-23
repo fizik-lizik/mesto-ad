@@ -276,7 +276,7 @@ const createDefinition = (term, value) => {
   return definitionElement;
 };
 
-const createUserPreview = (userData, prefix) => {
+const createUserPreview = (userData) => {
   const userElement = userPreviewTemplate.content
     .querySelector(".popup__list-item")
     .cloneNode(true);
@@ -284,8 +284,7 @@ const createUserPreview = (userData, prefix) => {
 
   avatar.src = userData.avatar;
   avatar.alt = `Аватар пользователя ${userData.name}`;
-  userElement.querySelector(".popup__user-name").textContent =
-    `${prefix}: ${userData.name}`;
+  userElement.querySelector(".popup__user-name").textContent = userData.name;
   return userElement;
 };
 
@@ -335,7 +334,7 @@ const renderCardStatistics = (cards) => {
       : "Пока нет лайков";
 
   statsDefinitions.replaceChildren(
-    createDefinition("Авторов карточек:", String(statistics.userCount)),
+    createDefinition("Всего пользователей:", String(statistics.userCount)),
     createDefinition("Всего лайков:", String(statistics.totalLikes)),
     createDefinition("Максимум лайков от одного:", maxLikes),
   );
@@ -343,7 +342,7 @@ const renderCardStatistics = (cards) => {
   statsUsers.replaceChildren();
   if (statistics.champion.user) {
     statsUsers.append(
-      createUserPreview(statistics.champion.user, "Чемпион лайков"),
+      createUserPreview(statistics.champion.user),
     );
   } else {
     const emptyChampion = document.createElement("li");

@@ -41,3 +41,38 @@
   transition: visibility 0.3s, opacity 0.3s;
   z-index: 10;
 }
+
+.popup__subtitle {
+  margin-top: 24px;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.popup__info_popular .popup__info-item {
+  justify-content: space-between;
+}
+
+.popup__info_popular .popup__info-description {
+  text-align: right;
+}
+
+.popup__list_users .popup__list-item_type_badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.popup__user-avatar {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.popup__user-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
